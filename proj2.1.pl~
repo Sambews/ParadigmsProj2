@@ -1,4 +1,3 @@
-State = state(Assignments, ShiftCounts).
 shift(morning).
 shift(evening).
 shift(night).
@@ -14,7 +13,7 @@ assign_all([], Acc, Acc).
 
 assign_all([E|Rest], Acc, Final) :-
 	shift(Shift),
-	workstation(WS, Min, Max),
+	workstation(WS, _, Max),
 	
 	\+ workstation_idle(WS, Shift),
 	\+ avoid_shift(E, Shift),
